@@ -96,6 +96,9 @@ pip install -r tools/voices/requirements.txt
 python tools/voices/generate.py --project hello-world
 ```
 
+On a machine without an NVIDIA GPU, install the CPU builds first:
+`pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu`.
+
 Only lines that are new or whose words changed are spoken again. The GitHub
 run does this for you on a CPU (about half a minute a line); tick
 **save_voices** to have it commit the new files so later runs skip the step.
