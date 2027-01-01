@@ -1,0 +1,23 @@
+{
+  "title": "Hello world",
+  "description": "The smallest project: one presenter, two scenes. Copy this folder to start a new video.",
+  "cast": [
+    {
+      "id": "host",
+      "avatar": "plaid",
+      "voice": "kt",
+      "side": "left",
+      "color": "#6d3df5"
+    }
+  ],
+  "videos": [
+    {
+      "id": "intro",
+      "file": "intro.json",
+      "formats": [
+        "16x9",
+        "9x16"
+      ]
+    }
+  ]
+}

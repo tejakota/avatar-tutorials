@@ -1,0 +1,214 @@
+{
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "2027",
+      "kicker": "PREDICTED IN 60 SECONDS",
+      "dial": true,
+      "lines": [
+        {
+          "id": "s01",
+          "speaker": "kt",
+          "say": "Twenty twenty-seven, predicted. In sixty seconds.",
+          "caption": "2027, predicted. In sixty seconds."
+        },
+        {
+          "id": "s02",
+          "speaker": "ck",
+          "say": "No stars. Just data.",
+          "tagline": "No stars. Just data."
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 1,
+      "of": 12,
+      "title": "January",
+      "lines": [
+        {
+          "id": "s03",
+          "speaker": "kt",
+          "say": "January. The strongest El Niño on record peaks, and a new U.S. Congress turns on the White House.",
+          "caption": "January. The strongest El Niño on record peaks, and a new US Congress turns on the White House.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "JAN",
+              "Record El Niño peaks"
+            ],
+            [
+              "3 JAN",
+              "Congress vs the White House"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 3,
+      "of": 12,
+      "title": "March",
+      "lines": [
+        {
+          "id": "s04",
+          "speaker": "ck",
+          "say": "March. India's first digital census counts about one point four eight billion people.",
+          "caption": "March. India's first digital census counts about 1.48 billion people.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "1.48 bn",
+              "India's census count"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 4,
+      "of": 12,
+      "title": "April",
+      "lines": [
+        {
+          "id": "s05",
+          "speaker": "kt",
+          "say": "April. France votes, and Le Pen leads the first round.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "11 APR",
+              "France votes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 6,
+      "of": 12,
+      "title": "June",
+      "lines": [
+        {
+          "id": "s06",
+          "speaker": "ck",
+          "say": "June. Apple shows its first smart glasses.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "WWDC",
+              "Apple smart glasses"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 8,
+      "of": 12,
+      "title": "August",
+      "lines": [
+        {
+          "id": "s07",
+          "speaker": "kt",
+          "say": "August second. The longest solar eclipse on land this century darkens Egypt.",
+          "caption": "August 2nd. The longest solar eclipse on land this century darkens Egypt.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "2 AUG",
+              "Total solar eclipse"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 9,
+      "of": 12,
+      "title": "September",
+      "lines": [
+        {
+          "id": "s08",
+          "speaker": "ck",
+          "say": "September. Open A.I. goes public, and the twentieth anniversary iPhone arrives.",
+          "caption": "September. OpenAI goes public, and the 20th-anniversary iPhone arrives.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "IPO",
+              "OpenAI goes public"
+            ],
+            [
+              "20 YEARS",
+              "Anniversary iPhone"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 10,
+      "of": 12,
+      "title": "October",
+      "lines": [
+        {
+          "id": "s09",
+          "speaker": "kt",
+          "say": "October. Xi Jinping takes a fourth term.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "4TH TERM",
+              "Xi Jinping"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 12,
+      "of": 12,
+      "title": "December",
+      "lines": [
+        {
+          "id": "s10",
+          "speaker": "ck",
+          "say": "December. Smartphone sales fall below one billion, and twenty twenty-seven ends as one of the hottest years ever recorded.",
+          "caption": "December. Smartphone sales fall below one billion, and 2027 ends as one of the hottest years ever recorded.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "< 1 bn",
+              "Smartphones sold"
+            ],
+            [
+              "2027",
+              "Among the hottest years"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "dial": true,
+      "lines": [
+        {
+          "id": "s11",
+          "speaker": "kt",
+          "say": "Which one comes true first? Comment below, and watch the full forecast on our channel.",
+          "headline": "Which one comes true first?",
+          "sub": "Tell us in the comments"
+        }
+      ]
+    }
+  ]
+}

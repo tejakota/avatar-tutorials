@@ -1,0 +1,48 @@
+{
+  "name": "Plaid",
+  "description": "Curly hair, orange checked shirt",
+  "file": "avatar.glb",
+  "height": 1.83,
+  "clips": {
+    "idle": "Idle",
+    "talk": "Explain",
+    "gestures": {
+      "present": "Present_Both_Hands",
+      "pointLeft": "Point_Left",
+      "pointRight": "Point_Right",
+      "count": "Count_1_2_3",
+      "think": "Think_Idea",
+      "nod": "Nod_Yes",
+      "wave": "Wave_Hello",
+      "cheer": "Thumbs_Up"
+    }
+  },
+  "face": {
+    "eyes": [
+      "Eye.L",
+      "Eye.R"
+    ],
+    "blink": [
+      "Blink_L",
+      "Blink_R"
+    ],
+    "browUp": "BrowUp",
+    "mouth": {
+      "open": "AA",
+      "round": "OH",
+      "wide": "EE",
+      "small": "IH"
+    },
+    "restSmile": "SmileClosed",
+    "talkSmile": "Smile",
+    "zero": [
+      "OO",
+      "FV",
+      "MBP",
+      "Sad",
+      "Squint",
+      "BrowDown",
+      "BrowWorry"
+    ]
+  }
+}

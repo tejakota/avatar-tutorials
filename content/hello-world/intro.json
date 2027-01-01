@@ -1,0 +1,50 @@
+{
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Hello",
+      "kicker": "AVATAR TUTORIALS",
+      "lines": [
+        {
+          "id": "h01",
+          "speaker": "host",
+          "say": "Hello! This video was made from a short script file.",
+          "tagline": "Written as JSON, rendered in the cloud"
+        }
+      ]
+    },
+    {
+      "type": "points",
+      "heading": "Three steps to *your own* video",
+      "lines": [
+        {
+          "id": "h02",
+          "speaker": "host",
+          "say": "First, copy this folder and write your script.",
+          "card": [
+            "1",
+            "Copy the folder, write the script"
+          ]
+        },
+        {
+          "id": "h03",
+          "speaker": "host",
+          "say": "Then push it to GitHub.",
+          "card": [
+            "2",
+            "Push to GitHub"
+          ]
+        },
+        {
+          "id": "h04",
+          "speaker": "host",
+          "say": "And download the finished video from the Actions tab.",
+          "card": [
+            "3",
+            "Download the video from Actions"
+          ]
+        }
+      ]
+    }
+  ]
+}

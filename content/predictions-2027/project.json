@@ -1,0 +1,60 @@
+{
+  "title": "2027 predictions",
+  "description": "News and technology forecasts for 2027, told month by month by two presenters.",
+  "cast": [
+    {
+      "id": "kt",
+      "avatar": "plaid",
+      "voice": "kt",
+      "side": "left",
+      "color": "#6d3df5"
+    },
+    {
+      "id": "ck",
+      "avatar": "polo",
+      "voice": "ck",
+      "side": "right",
+      "color": "#0b9aa6"
+    }
+  ],
+  "dial": {
+    "labels": [
+      "J",
+      "F",
+      "M",
+      "A",
+      "M",
+      "J",
+      "J",
+      "A",
+      "S",
+      "O",
+      "N",
+      "D"
+    ]
+  },
+  "music": {
+    "file": "audio/bed.mp3",
+    "volume": 0.13
+  },
+  "videos": [
+    {
+      "id": "main",
+      "file": "main.json",
+      "formats": [
+        "16x9"
+      ]
+    },
+    {
+      "id": "short",
+      "file": "short.json",
+      "formats": [
+        "9x16"
+      ],
+      "pace": "fast"
+    }
+  ],
+  "theme": {
+    "preset": "light"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+dist
+out
+.bundle
+.DS_Store
+.env
+__pycache__
+
+# Built by scripts/prepare.mjs from avatars/, voices/ and content/
+public/avatars
+public/voices
+public/content
+src/generated

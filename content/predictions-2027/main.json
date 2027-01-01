@@ -1,0 +1,660 @@
+{
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "2027",
+      "kicker": "THE YEAR FORETOLD",
+      "dial": true,
+      "lines": [
+        {
+          "id": "m01",
+          "speaker": "kt",
+          "say": "Twenty twenty-seven. A year of pressure, and a year of reckoning.",
+          "caption": "2027. A year of pressure, and a year of reckoning."
+        },
+        {
+          "id": "m02",
+          "speaker": "ck",
+          "say": "We didn't read the stars for this. We read the data. But we'll tell it the way a horoscope would.",
+          "tagline": "Read from the data, not the stars"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "heading": "Five forces rule *2027*",
+      "lines": [
+        {
+          "id": "m03",
+          "speaker": "kt",
+          "say": "Five forces rule this year."
+        },
+        {
+          "id": "m04",
+          "speaker": "kt",
+          "say": "Fire. The strongest El Niño since nineteen fifty peaks in January.",
+          "caption": "Fire. The strongest El Niño since 1950 peaks in January.",
+          "gesture": "count",
+          "item": {
+            "name": "Fire",
+            "color": "#e8553d",
+            "icon": "flame",
+            "text": "The strongest El Niño since 1950 peaks in January."
+          }
+        },
+        {
+          "id": "m05",
+          "speaker": "ck",
+          "say": "Iron. Wars in Iran and Ukraine, and new strikes on Cuba, keep the world on edge.",
+          "item": {
+            "name": "Iron",
+            "color": "#5b6b8c",
+            "icon": "shield",
+            "text": "Wars in Iran and Ukraine, and new strikes on Cuba, keep the world on edge."
+          }
+        },
+        {
+          "id": "m06",
+          "speaker": "kt",
+          "say": "Gold. Oil near ninety dollars, and rising interest rates, squeeze every household.",
+          "caption": "Gold. Oil near $90 and rising interest rates squeeze every household.",
+          "gesture": "count",
+          "item": {
+            "name": "Gold",
+            "color": "#d08a12",
+            "icon": "coin",
+            "text": "Oil near $90 and rising interest rates squeeze every household."
+          }
+        },
+        {
+          "id": "m07",
+          "speaker": "ck",
+          "say": "The Ballot. Nigeria, France, Mexico, Kenya, Argentina and Italy all choose their leaders.",
+          "item": {
+            "name": "Ballot",
+            "color": "#8a4fe0",
+            "icon": "ballot",
+            "text": "Nigeria, France, Mexico, Kenya, Argentina and Italy all choose their leaders."
+          }
+        },
+        {
+          "id": "m08",
+          "speaker": "kt",
+          "say": "And Silicon. A.I. companies become stock market giants, while your gadgets get costlier.",
+          "caption": "And Silicon. AI companies become stock-market giants, while your gadgets get costlier.",
+          "gesture": "count",
+          "item": {
+            "name": "Silicon",
+            "color": "#0b9aa6",
+            "icon": "chip",
+            "text": "AI companies become stock-market giants, while your gadgets get costlier."
+          }
+        },
+        {
+          "id": "m09",
+          "speaker": "ck",
+          "say": "Now, month by month.",
+          "banner": "Month by month"
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 1,
+      "of": 12,
+      "title": "January",
+      "subtitle": "The month of confrontation",
+      "lines": [
+        {
+          "id": "m10",
+          "speaker": "kt",
+          "say": "January, the month of confrontation. A new American Congress turns against the White House, and Nigeria votes on the sixteenth. The signs favour President Tinubu.",
+          "caption": "January, the month of confrontation. A new American Congress turns against the White House, and Nigeria votes on the 16th. The signs favour President Tinubu.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "3 JAN",
+              "New US Congress takes on the White House"
+            ],
+            [
+              "16 JAN",
+              "Nigeria votes. Tinubu favoured"
+            ]
+          ]
+        },
+        {
+          "id": "m11",
+          "speaker": "ck",
+          "say": "In tech, the A.I. labs begin the year with the brakes on. Anthropic starts training its next big model only now, after delaying it for safety.",
+          "caption": "In tech, the AI labs begin the year with the brakes on. Anthropic starts training its next big model only now, after delaying it for safety.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "AI",
+              "Labs pace their own releases"
+            ],
+            [
+              "JAN",
+              "Next frontier model starts training"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 2,
+      "of": 12,
+      "title": "February",
+      "subtitle": "The month of the long shadow",
+      "lines": [
+        {
+          "id": "m12",
+          "speaker": "kt",
+          "say": "February, the long shadow. The war in Ukraine enters its sixth year, and Uttar Pradesh and Punjab go to the polls.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "24 FEB",
+              "Ukraine war enters year six"
+            ],
+            [
+              "FEB–MAR",
+              "Uttar Pradesh and Punjab vote"
+            ]
+          ]
+        },
+        {
+          "id": "m13",
+          "speaker": "ck",
+          "say": "Computing power becomes the most precious metal. Renting A.I. chips gets more expensive, not cheaper.",
+          "caption": "Computing power becomes the most precious metal. Renting AI chips gets more expensive, not cheaper.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "GPU",
+              "AI chip rental prices rise"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 3,
+      "of": 12,
+      "title": "March",
+      "subtitle": "The month of the great count",
+      "lines": [
+        {
+          "id": "m14",
+          "speaker": "kt",
+          "say": "March, the great count. India freezes the clock on its first digital census. The number will land near one point four eight billion.",
+          "caption": "March, the great count. India freezes the clock on its first digital census. The number will land near 1.48 billion.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "1 MAR",
+              "India's first digital census"
+            ],
+            [
+              "1.48 bn",
+              "Predicted population"
+            ]
+          ]
+        },
+        {
+          "id": "m15",
+          "speaker": "ck",
+          "say": "India's Gaganyaan G one test flight lifts off by the end of March. And the new iPhone eighteen costs more than the last.",
+          "caption": "India's Gaganyaan G1 test flight lifts off by the end of March. And the new iPhone 18 costs more than the last.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "G1",
+              "Gaganyaan uncrewed test flight"
+            ],
+            [
+              "iPhone 18",
+              "Higher prices"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 4,
+      "of": 12,
+      "title": "April",
+      "subtitle": "The month of the crossroads",
+      "lines": [
+        {
+          "id": "m16",
+          "speaker": "kt",
+          "say": "April, the crossroads. France votes. Marine Le Pen will lead the first round. The run-off is the most uncertain vote of the year.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "11 APR",
+              "France votes. Le Pen leads round one"
+            ],
+            [
+              "25 APR",
+              "Run-off too close to call"
+            ]
+          ]
+        },
+        {
+          "id": "m17",
+          "speaker": "ck",
+          "say": "Europe launches Plato, a telescope built to find worlds like ours. And a new generation of A.I. models arrives before summer.",
+          "caption": "Europe launches PLATO, a telescope built to find worlds like ours. And a new generation of AI models arrives before summer.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "PLATO",
+              "Europe's planet-hunting telescope"
+            ],
+            [
+              "BY JUNE",
+              "New flagship AI models"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 5,
+      "of": 12,
+      "title": "May",
+      "subtitle": "The month of the handover",
+      "lines": [
+        {
+          "id": "m18",
+          "speaker": "kt",
+          "say": "May, the handover. A new French president takes the oath, and the first five months go down as the warmest start to any year.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "BY 13 MAY",
+              "New French president sworn in"
+            ],
+            [
+              "JAN–MAY",
+              "Warmest start to a year"
+            ]
+          ]
+        },
+        {
+          "id": "m19",
+          "speaker": "ck",
+          "say": "Open A.I. steps toward the stock market, and Google unveils new Gemini models.",
+          "caption": "OpenAI steps toward the stock market, and Google unveils new Gemini models.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "IPO",
+              "OpenAI files to go public"
+            ],
+            [
+              "MID-MAY",
+              "New Gemini models at Google I/O"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 6,
+      "of": 12,
+      "title": "June",
+      "subtitle": "The month of gatherings",
+      "lines": [
+        {
+          "id": "m20",
+          "speaker": "kt",
+          "say": "June, the gatherings. Mexico's ruling party sweeps its midterms, and the Women's World Cup kicks off in Brazil.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "6 JUN",
+              "Morena sweeps Mexico's midterms"
+            ],
+            [
+              "24 JUN",
+              "Women's World Cup opens in Brazil"
+            ]
+          ]
+        },
+        {
+          "id": "m21",
+          "speaker": "ck",
+          "say": "Apple shows its first smart glasses. And Waymo's driverless taxis pass one million paid rides a week.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "WWDC",
+              "Apple previews smart glasses"
+            ],
+            [
+              "1M / week",
+              "Waymo paid rides"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 7,
+      "of": 12,
+      "title": "July",
+      "subtitle": "The month of succession",
+      "lines": [
+        {
+          "id": "m22",
+          "speaker": "kt",
+          "say": "July, the succession. India elects a new President, and the ruling alliance's candidate will win.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "BY 24 JUL",
+              "India elects a new President"
+            ]
+          ]
+        },
+        {
+          "id": "m23",
+          "speaker": "ck",
+          "say": "By September, Open A.I. will be a publicly traded company, alongside SpaceX and Anthropic.",
+          "caption": "By September, OpenAI will be a publicly traded company, alongside SpaceX and Anthropic.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "BY SEP",
+              "OpenAI becomes a public company"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 8,
+      "of": 12,
+      "title": "August",
+      "subtitle": "The month of the darkened sun",
+      "lines": [
+        {
+          "id": "m24",
+          "speaker": "kt",
+          "say": "August, the darkened sun. On the second, the Moon hides the Sun for more than six minutes over Egypt. Millions will travel to see it.",
+          "caption": "August, the darkened sun. On the 2nd, the Moon hides the Sun for more than six minutes over Egypt. Millions will travel to see it.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "2 AUG",
+              "Total solar eclipse"
+            ],
+            [
+              "6 min +",
+              "Totality over Egypt"
+            ]
+          ]
+        },
+        {
+          "id": "m25",
+          "speaker": "ck",
+          "say": "The same day, Europe's A.I. law tightens. And Japan's M.M.X. probe reaches Mars.",
+          "caption": "The same day, Europe's AI law tightens. And Japan's MMX probe reaches Mars.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "2 AUG",
+              "EU AI Act deadline"
+            ],
+            [
+              "MMX",
+              "Japan's probe reaches Mars"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 9,
+      "of": 12,
+      "title": "September",
+      "subtitle": "The month of the opening door",
+      "lines": [
+        {
+          "id": "m26",
+          "speaker": "kt",
+          "say": "September, the opening door. Serious talks begin on Ukraine. Expect a partial truce at best, not a final peace.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "H2 2027",
+              "Serious Ukraine talks begin"
+            ],
+            [
+              "AT BEST",
+              "A partial truce"
+            ]
+          ]
+        },
+        {
+          "id": "m27",
+          "speaker": "ck",
+          "say": "Twenty years after the first iPhone, Apple launches its anniversary models. The most expensive iPhones ever sold.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "20 YEARS",
+              "Anniversary iPhones"
+            ],
+            [
+              "RECORD",
+              "Most expensive iPhones yet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 10,
+      "of": 12,
+      "title": "October",
+      "subtitle": "The month of contests",
+      "lines": [
+        {
+          "id": "m28",
+          "speaker": "kt",
+          "say": "October, the contests. Two World Cups begin, rugby and cricket. And in Beijing, Xi Jinping takes a fourth term.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "1–2 OCT",
+              "Rugby and Cricket World Cups begin"
+            ],
+            [
+              "4TH TERM",
+              "Xi Jinping at the Party Congress"
+            ]
+          ]
+        },
+        {
+          "id": "m29",
+          "speaker": "ck",
+          "say": "Nvidia presents its next A.I. chip, Rubin Ultra. But the giant racks built around it wait until twenty twenty-eight.",
+          "caption": "Nvidia presents its next AI chip, Rubin Ultra. But the giant racks built around it wait until 2028.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "RUBIN ULTRA",
+              "Nvidia's next AI chip"
+            ],
+            [
+              "2028",
+              "Volume racks slip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 11,
+      "of": 12,
+      "title": "November",
+      "subtitle": "The month of reckoning",
+      "lines": [
+        {
+          "id": "m30",
+          "speaker": "kt",
+          "say": "November, the reckoning. The climate summit meets in Addis Ababa. The nations will promise money, not binding cuts.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "8–19 NOV",
+              "COP32 in Addis Ababa"
+            ],
+            [
+              "OUTCOME",
+              "Money, not binding cuts"
+            ]
+          ]
+        },
+        {
+          "id": "m31",
+          "speaker": "ck",
+          "say": "I.B.M. links two quantum modules as one. But no quantum computer breaks the world's encryption this year.",
+          "caption": "IBM links two quantum modules as one. But no quantum computer breaks the world's encryption this year.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "QUANTUM",
+              "IBM links two modules"
+            ],
+            [
+              "SAFE",
+              "Encryption holds in 2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "number": 12,
+      "of": 12,
+      "title": "December",
+      "subtitle": "The month of verdicts",
+      "lines": [
+        {
+          "id": "m32",
+          "speaker": "kt",
+          "say": "December, the verdict. Twenty twenty-seven ends as the hottest, or second hottest, year on record. And the world economy grows less than forecast.",
+          "caption": "December, the verdict. 2027 ends as the hottest or second-hottest year on record. And the world economy grows less than forecast.",
+          "track": "NEWS",
+          "cards": [
+            [
+              "2027",
+              "Hottest or second-hottest year"
+            ],
+            [
+              "< 3.4%",
+              "World growth misses the IMF forecast"
+            ]
+          ]
+        },
+        {
+          "id": "m33",
+          "speaker": "ck",
+          "say": "And smartphone sales fall below one billion, for the first time since twenty twelve.",
+          "caption": "And smartphone sales fall below one billion for the first time since 2012.",
+          "track": "TECHNOLOGY",
+          "cards": [
+            [
+              "< 1 bn",
+              "Smartphones sold in 2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "points",
+      "heading": "Three things could *rewrite* all of this",
+      "accent": "#e8553d",
+      "lines": [
+        {
+          "id": "m34",
+          "speaker": "kt",
+          "say": "But three things could rewrite all of this.",
+          "gesture": "think"
+        },
+        {
+          "id": "m35",
+          "speaker": "ck",
+          "say": "A new strike on Iran, or a sudden deal.",
+          "card": [
+            "1",
+            "A new strike on Iran, or a sudden deal"
+          ]
+        },
+        {
+          "id": "m36",
+          "speaker": "kt",
+          "say": "A Le Pen presidency in France.",
+          "card": [
+            "2",
+            "A Le Pen presidency in France"
+          ]
+        },
+        {
+          "id": "m37",
+          "speaker": "ck",
+          "say": "Or a serious A.I. accident.",
+          "caption": "Or a serious AI accident.",
+          "card": [
+            "3",
+            "A serious AI accident"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "dial": true,
+      "lines": [
+        {
+          "id": "m38",
+          "speaker": "kt",
+          "say": "These are forecasts, not certainties. Every one rests on data you can check.",
+          "headline": "Forecasts, not certainties",
+          "sub": "Every one rests on data you can check"
+        },
+        {
+          "id": "m39",
+          "speaker": "ck",
+          "say": "Save this video, and come back in December to see how we did.",
+          "headline": "Come back in December",
+          "sub": "See how we did"
+        },
+        {
+          "id": "m40",
+          "speaker": "kt",
+          "say": "Which prediction do you think comes true first? Tell us in the comments.",
+          "headline": "Which one comes true first?",
+          "sub": "Tell us in the comments"
+        }
+      ]
+    }
+  ]
+}

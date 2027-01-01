@@ -1,0 +1,188 @@
+name: Render videos
+
+# Renders the videos in content/ on GitHub's Linux machines and attaches each
+# finished MP4 to the run as a downloadable artifact.
+#
+# Start it by hand from the Actions tab (choose a project, video and format,
+# or leave "all"), or push a change to main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder in content/ (or all)"
+        default: all
+      video:
+        description: "Video id in that project (or all)"
+        default: all
+      format:
+        description: "Format: 16x9, 9x16, 1x1, 4x5 (or all)"
+        default: all
+      chunk_frames:
+        description: "Frames per render machine (900 = 30 seconds of video)"
+        default: "900"
+      clone_voices:
+        description: "Speak lines that have no voice file yet (F5-TTS)"
+        type: boolean
+        default: true
+      save_voices:
+        description: "Commit newly spoken lines back to this branch"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "avatars/**"
+      - "voices/**"
+      - "src/**"
+      - "scripts/**"
+      - "tools/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/render.yml"
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CHROME_DEPS: libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      comps: ${{ steps.plan.outputs.comps }}
+      needs_voices: ${{ steps.plan.outputs.needs_voices }}
+      projects: ${{ steps.plan.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: >
+          node scripts/plan.mjs
+          --project "${{ inputs.project || 'all' }}"
+          --video "${{ inputs.video || 'all' }}"
+          --format "${{ inputs.format || 'all' }}"
+          --chunk "${{ inputs.chunk_frames || '900' }}"
+
+  voices:
+    name: Clone voices
+    needs: plan
+    if: needs.plan.outputs.needs_voices == 'true' && (github.event_name != 'workflow_dispatch' || inputs.clone_voices)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/voices/requirements.txt
+      - name: Cache the speech model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: f5-tts-v1-base
+      - name: Install F5-TTS (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -r tools/voices/requirements.txt
+      - name: Speak the missing lines
+        run: python tools/voices/generate.py --project "${{ needs.plan.outputs.projects }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voices
+          path: content/*/voices/
+          retention-days: 30
+      - name: Commit the new voice files
+        if: github.event_name == 'workflow_dispatch' && inputs.save_voices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/*/voices
+          git commit -m "Add generated voice lines" || exit 0
+          git push
+
+  render:
+    name: ${{ matrix.job.label }}
+    needs: [plan, voices]
+    if: always() && needs.plan.result == 'success' && (needs.voices.result == 'success' || needs.voices.result == 'skipped')
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the voices spoken in this run
+        if: needs.voices.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: voices
+          path: content
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install what headless Chrome needs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq $CHROME_DEPS
+      - run: npx remotion browser ensure
+      - name: Render part ${{ matrix.job.part }}
+        run: node scripts/render.mjs "${{ matrix.job.comp }}" --chunk "${{ matrix.job.part }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.job.comp }}-${{ strategy.job-index }}
+          path: out/chunks
+          retention-days: 1
+
+  assemble:
+    name: Finish ${{ matrix.comp.id }}
+    needs: [plan, voices, render]
+    if: always() && needs.render.result == 'success'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        comp: ${{ fromJson(needs.plan.outputs.comps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the voices spoken in this run
+        if: needs.voices.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: voices
+          path: content
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install what headless Chrome needs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq $CHROME_DEPS
+      - run: npx remotion browser ensure
+      - name: Collect the rendered parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-${{ matrix.comp.id }}-*
+          path: out/chunks
+          merge-multiple: true
+      - name: Join the parts and add the sound
+        run: node scripts/render.mjs "${{ matrix.comp.id }}" --assemble "${{ matrix.comp.parts }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.comp.id }}
+          path: out/${{ matrix.comp.id }}.mp4
+          retention-days: 30
