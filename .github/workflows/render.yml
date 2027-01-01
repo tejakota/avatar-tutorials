@@ -63,9 +63,9 @@ jobs:
       needs_voices: ${{ steps.plan.outputs.needs_voices }}
       projects: ${{ steps.plan.outputs.projects }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
+      # A plain clone: this repository uses SHA-256 commit ids, which actions/checkout@v4 cannot fetch.
+      - name: Check out
+        run: git clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -85,9 +85,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
+      # A plain clone: this repository uses SHA-256 commit ids, which actions/checkout@v4 cannot fetch.
+      - name: Check out
+        run: git clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -129,9 +129,9 @@ jobs:
       matrix:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
+      # A plain clone: this repository uses SHA-256 commit ids, which actions/checkout@v4 cannot fetch.
+      - name: Check out
+        run: git clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - name: Use the voices spoken in this run
         if: needs.voices.result == 'success'
         uses: actions/download-artifact@v4
@@ -164,9 +164,9 @@ jobs:
       matrix:
         comp: ${{ fromJson(needs.plan.outputs.comps) }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
+      # A plain clone: this repository uses SHA-256 commit ids, which actions/checkout@v4 cannot fetch.
+      - name: Check out
+        run: git clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - name: Use the voices spoken in this run
         if: needs.voices.result == 'success'
         uses: actions/download-artifact@v4
