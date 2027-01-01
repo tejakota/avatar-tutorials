@@ -15,7 +15,7 @@ const flag = (name) => {
   const i = args.indexOf(`--${name}`);
   return i > -1 ? (args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : true) : null;
 };
-const ids = args.filter((a, i) => !a.startsWith("--") && !(args[i - 1] ?? "").match(/^--(chunk|out)$/));
+const ids = args.filter((a, i) => !a.startsWith("--") && !(args[i - 1] ?? "").match(/^--(chunk|out|assemble)$/));
 const out = join(ROOT, flag("out") || "out");
 const bundle = join(ROOT, ".bundle");
 const run = (cmd, a) => {
