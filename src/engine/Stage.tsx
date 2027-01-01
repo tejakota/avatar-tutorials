@@ -51,11 +51,11 @@ export const Stage: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
 
   return (
     <div style={{ position: "absolute", inset: 0, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
-      <ThreeCanvas width={width} height={height} flat gl={{ alpha: true, antialias: true }} camera={{ fov: 24, near: 0.1, far: 60 }} style={{ position: "absolute", inset: 0 }}>
+      <ThreeCanvas width={width} height={height} gl={{ alpha: true, antialias: true }} camera={{ fov: 24, near: 0.1, far: 60 }} style={{ position: "absolute", inset: 0 }}>
         <Camera pos={pos} target={target} />
-        {/* Lit from the front, level with the presenters: even faces, no top or bottom shading. */}
-        <ambientLight intensity={1.45} />
-        <directionalLight position={[0, 0.2, 6]} intensity={1.35} color="#fffaf4" />
+        {/* Lit brightly from the front, level with the presenters: even faces, no top or bottom shading. */}
+        <ambientLight intensity={2.5} />
+        <directionalLight position={[0, 0.2, 6]} intensity={2.3} color="#fffaf4" />
         {ctx.project.cast.map((member, i) => {
           const right = member.side === "right";
           const sign = right ? 1 : -1;

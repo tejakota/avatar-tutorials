@@ -64,6 +64,8 @@ jobs:
       projects: ${{ steps.plan.outputs.projects }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -84,6 +86,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -126,6 +130,8 @@ jobs:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
       - name: Use the voices spoken in this run
         if: needs.voices.result == 'success'
         uses: actions/download-artifact@v4
@@ -159,6 +165,8 @@ jobs:
         comp: ${{ fromJson(needs.plan.outputs.comps) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # by branch name: this repository uses SHA-256 commit ids, which a checkout by id does not find
       - name: Use the voices spoken in this run
         if: needs.voices.result == 'success'
         uses: actions/download-artifact@v4
