@@ -11,10 +11,6 @@ import type { Ctx } from "./types";
 /** How far each presenter stands from the middle, in world units. */
 const SIDE = 1.5;
 
-/** Applied to the presenter layer only, so faces and clothes read clearly against a pale backdrop. */
-const CONTRAST = 1.16;
-const SATURATION = 1.2;
-
 const Camera: React.FC<{ pos: [number, number, number]; target: [number, number, number] }> = ({ pos, target }) => {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   camera.position.set(...pos);
@@ -52,19 +48,16 @@ export const Stage: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
     target = [x, mix(1.45, 1.2, open), 0];
   }
   const blur = tall ? Math.min(14, speed * 260) : 0;
-  // A thin line around each presenter's silhouette, so pale skin does not melt into a pale backdrop.
-  const w = Math.max(1.5, Math.min(width, height) / 540).toFixed(1);
-  const outline = C.outline
-    ? ` drop-shadow(${w}px 0 0 ${C.outline}) drop-shadow(-${w}px 0 0 ${C.outline}) drop-shadow(0 ${w}px 0 ${C.outline}) drop-shadow(0 -${w}px 0 ${C.outline})`
-    : "";
 
   return (
-    <div style={{ position: "absolute", inset: 0, filter: `contrast(${CONTRAST}) saturate(${SATURATION})${outline}${blur > 0.3 ? ` blur(${blur.toFixed(1)}px)` : ""}` }}>
-      <ThreeCanvas width={width} height={height} gl={{ alpha: true, antialias: true }} camera={{ fov: 24, near: 0.1, far: 60 }} style={{ position: "absolute", inset: 0 }}>
+    <div style={{ position: "absolute", inset: 0, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
+      <ThreeCanvas width={width} height={height} flat gl={{ alpha: true, antialias: true }} camera={{ fov: 24, near: 0.1, far: 60 }} style={{ position: "absolute", inset: 0 }}>
         <Camera pos={pos} target={target} />
-        {/* Lit from the front, level with the presenters: no top or bottom shading. A strong key over a lower fill gives the faces some shape. */}
-        <ambientLight intensity={1.7} />
-        <directionalLight position={[0, 0.2, 6]} intensity={3.1} color="#fffaf4" />
+        {/* Lit from the front, level with the presenters: no top or bottom shading. A strong key over a lower fill gives the faces contrast;
+            colours are shown as lit, with no tone curve, so they stay rich. (Styling this layer with CSS filters instead
+            makes software rendering several times slower.) */}
+        <ambientLight intensity={1.85} />
+        <directionalLight position={[0, 0.2, 6]} intensity={2.8} color="#fffaf4" />
         {ctx.project.cast.map((member, i) => {
           const right = member.side === "right";
           const sign = right ? 1 : -1;
@@ -82,6 +75,7 @@ export const Stage: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
               position={[sign * SIDE, 0, 0]}
               rotationY={(tall ? 0.1 : 0.34) * -sign}
               phase={i * 1.7}
+              outline={C.outline || undefined}
             />
           );
         })}

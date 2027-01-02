@@ -29,6 +29,10 @@ export type PresenterProps = {
   rotationY?: number;
   /** World height the presenter is scaled to. */
   height?: number;
+  /** Colour of the line drawn around the figure; leave out for none. */
+  outline?: string;
+  /** Thickness of that line, in the model's own units. */
+  outlineWidth?: number;
   /** Seconds to offset the looping clips, so two presenters do not move in step. */
   phase?: number;
 };
@@ -55,7 +59,7 @@ type Rig = {
   head: THREE.Object3D | null;
 };
 
-const build = (gltf: GLTF, def: AvatarDef): Rig => {
+const build = (gltf: GLTF, def: AvatarDef, outline: string | undefined, outlineWidth: number): Rig => {
   const root = cloneSkinned(gltf.scene);
   const faces: THREE.Mesh[] = [];
   const browMeshes: THREE.Mesh[] = [];
@@ -76,6 +80,35 @@ const build = (gltf: GLTF, def: AvatarDef): Rig => {
     }
     if (def.face.head && clean(def.face.head) === o.name) head = o;
   });
+  if (outline) {
+    // A silhouette line: each surface again, pushed out along its normals, in
+    // one flat colour, drawn first and without depth. The figure then paints
+    // over all of it except the rim that sticks out past its edge.
+    const skins: THREE.SkinnedMesh[] = [];
+    root.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      const mat = m.material as THREE.Material | undefined;
+      if (m.isSkinnedMesh && mat && !mat.transparent) skins.push(m);
+    });
+    for (const m of skins) {
+      const ink = new THREE.MeshBasicMaterial({ color: outline, side: THREE.DoubleSide, depthWrite: false, depthTest: false });
+      ink.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>\n transformed += normalize(objectNormal) * ${outlineWidth.toFixed(5)};`,
+        );
+      };
+      const hull = new THREE.SkinnedMesh(m.geometry, ink);
+      hull.bind(m.skeleton, m.bindMatrix);
+      hull.frustumCulled = false;
+      hull.renderOrder = -1;
+      if (m.morphTargetInfluences) {
+        hull.morphTargetInfluences = m.morphTargetInfluences;
+        hull.morphTargetDictionary = m.morphTargetDictionary;
+      }
+      m.parent?.add(hull);
+    }
+  }
   const mixer = new THREE.AnimationMixer(root);
   const actions = new Map<string, THREE.AnimationAction>();
   const durations = new Map<string, number>();
@@ -116,6 +149,8 @@ export const Presenter: React.FC<PresenterProps> = ({
   rotationY = 0,
   height = 1.47,
   phase = 0,
+  outline,
+  outlineWidth = 0.007,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -135,7 +170,7 @@ export const Presenter: React.FC<PresenterProps> = ({
     };
   }, [handle, avatar.url]);
 
-  const rig = useMemo(() => (gltf ? build(gltf, avatar) : null), [gltf, avatar]);
+  const rig = useMemo(() => (gltf ? build(gltf, avatar, outline, outlineWidth) : null), [gltf, avatar, outline, outlineWidth]);
 
   if (rig) {
     const t = frame / fps;
