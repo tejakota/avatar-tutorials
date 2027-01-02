@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { AvatarDef } from "../engine/types";
+import { type Seat, sit } from "./seat";
 
 /** One stretch of the performance: play `clip` (a clip name in the model) from frame `from`. */
 export type Beat = { clip: string; from: number; fade?: number };
@@ -19,6 +20,12 @@ export type PresenterProps = {
   beats?: Beat[];
   /** `true` for generic speech, or 0..1 for how far the mouth is open on this frame. */
   talking?: boolean | number;
+  /** Weights of the model's mouth shapes for the sound being made; used instead of `talking`. */
+  mouthShapes?: Record<string, number> | null;
+  /** Colours multiplied into the model's materials, by material name. */
+  colors?: Record<string, string>;
+  /** Sit down. The hands rest on the legs except while a gesture or talk clip plays. */
+  seat?: Omit<Seat, "rest">;
   /** Eye direction, each −1..1: x toward the character's left, y up. */
   look?: [number, number];
   brows?: number;
@@ -57,20 +64,27 @@ type Rig = {
   browMeshes: THREE.Mesh[];
   eyes: { bone: THREE.Object3D; rest: THREE.Quaternion }[];
   head: THREE.Object3D | null;
+  bones: Map<string, THREE.Object3D>;
 };
 
-const build = (gltf: GLTF, def: AvatarDef, outline: string | undefined, outlineWidth: number): Rig => {
+const build = (gltf: GLTF, def: AvatarDef, outline: string | undefined, outlineWidth: number, colors: Record<string, string> = {}): Rig => {
   const root = cloneSkinned(gltf.scene);
   const faces: THREE.Mesh[] = [];
   const browMeshes: THREE.Mesh[] = [];
   const eyes: Rig["eyes"] = [];
   let head: THREE.Object3D | null = null;
+  const bones = new Map<string, THREE.Object3D>();
   // three.js strips these characters from node names when it loads a model.
   const clean = (n: string) => n.replace(/[[\].:/]/g, "");
   root.traverse((o) => {
     const m = o as THREE.SkinnedMesh;
     if (m.isSkinnedMesh || (o as THREE.Mesh).isMesh) {
       m.frustumCulled = false;
+      const mat = m.material as THREE.MeshStandardMaterial;
+      if (colors[mat.name]) {
+        m.material = mat.clone();
+        (m.material as THREE.MeshStandardMaterial).color.set(colors[mat.name]);
+      }
       const dict = m.morphTargetDictionary;
       if (dict && def.face.mouth.open in dict) faces.push(m);
       if (dict && def.face.browUp in dict) browMeshes.push(m);
@@ -78,6 +92,7 @@ const build = (gltf: GLTF, def: AvatarDef, outline: string | undefined, outlineW
     if (def.face.eyes.some((n) => clean(n) === o.name)) {
       eyes.push({ bone: o, rest: o.quaternion.clone() });
     }
+    if (/^mixamorig/.test(o.name)) bones.set(o.name.replace(/^mixamorig\d*/, ""), o);
     if (def.face.head && clean(def.face.head) === o.name) head = o;
   });
   if (outline) {
@@ -121,7 +136,7 @@ const build = (gltf: GLTF, def: AvatarDef, outline: string | undefined, outlineW
     actions.set(c.name, a);
     durations.set(c.name, c.duration);
   }
-  return { root, mixer, actions, durations, faces, browMeshes, eyes, head };
+  return { root, mixer, actions, durations, faces, browMeshes, eyes, head, bones };
 };
 
 const smooth = (a: number, b: number, x: number) => {
@@ -141,6 +156,9 @@ export const Presenter: React.FC<PresenterProps> = ({
   clip,
   beats,
   talking = false,
+  mouthShapes = null,
+  seat,
+  colors,
   look = [0, 0],
   brows = 0,
   headLift = 0,
@@ -170,7 +188,7 @@ export const Presenter: React.FC<PresenterProps> = ({
     };
   }, [handle, avatar.url]);
 
-  const rig = useMemo(() => (gltf ? build(gltf, avatar, outline, outlineWidth) : null), [gltf, avatar, outline, outlineWidth]);
+  const rig = useMemo(() => (gltf ? build(gltf, avatar, outline, outlineWidth, colors) : null), [gltf, avatar, outline, outlineWidth, colors]);
 
   if (rig) {
     const t = frame / fps;
@@ -204,6 +222,11 @@ export const Presenter: React.FC<PresenterProps> = ({
       play(i, 1);
     }
     rig.mixer.update(0);
+
+    if (seat) {
+      const still = (k: number) => (plan[k].clip === avatar.clips.idle || plan[k].clip === avatar.clips.gestures.nod ? 1 : 0);
+      sit(rig.root, rig.bones, { ...seat, rest: i > 0 ? still(i - 1) * (1 - w) + still(i) * w : still(i) });
+    }
 
     if (rig.head && headLift) rig.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-headLift, 0, 0)));
 
@@ -245,7 +268,11 @@ export const Presenter: React.FC<PresenterProps> = ({
     setMorph(rig.faces, f.mouth.round, open * 0.55 * (1 - a) * b);
     setMorph(rig.faces, f.mouth.wide, open * 0.4 * (1 - b));
     setMorph(rig.faces, f.mouth.small, open * 0.2 * b);
-    setMorph(rig.faces, f.talkSmile, speaking ? 0.12 : 0);
+    if (mouthShapes) {
+      for (const name of [f.mouth.open, f.mouth.round, f.mouth.wide, f.mouth.small]) setMorph(rig.faces, name, 0);
+      for (const [name, weight] of Object.entries(mouthShapes)) setMorph(rig.faces, name, weight);
+    }
+    setMorph(rig.faces, f.talkSmile, speaking ? (mouthShapes ? 0.06 : 0.12) : 0);
     setMorph(rig.faces, f.restSmile, speaking ? 0 : 0.45);
     for (const name of f.blink) setMorph(rig.faces, name, blink);
     setMorph(rig.browMeshes, f.browUp, Math.min(1, brows + 0.25 * open));

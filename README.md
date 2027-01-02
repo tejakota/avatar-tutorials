@@ -42,7 +42,7 @@ Copy `content/hello-world` to `content/<your-project>` and edit two files.
 
 - `avatar` is a folder in `avatars/`, `voice` a folder in `voices/`.
 - One or two cast members; `side` is `left` or `right`. `color` tints that speaker's captions and cards.
-- `formats`: `16x9`, `9x16`, `1x1`, `4x5`. Add `"pace": "fast"` to a video for shorter pauses (Shorts).
+- `formats`: `16x9`, `9x16`, `1x1`, `4x5`. Add `"pace": "fast"` to a video for shorter pauses (Shorts), or `"farewell": false` to leave out the wave at the end.
 - Optional: `"theme": { "preset": "light" }` (or `"night"`, plus any colour from `src/engine/theme.ts`), `"dial": { "labels": [...] }` for the ring, `"music": { "file": "audio/bed.mp3", "volume": 0.13 }` or `"music": null`.
 
 **The video file** is a list of scenes, each with the lines spoken during it:
@@ -66,6 +66,21 @@ Add `caption` when the on-screen text should differ from the spoken text
 ("twenty twenty-seven" spoken, "2027" shown). Add `gesture` to choose the
 opening gesture: `present`, `point`, `count`, `think`, `nod`, `wave`, `cheer`,
 a clip name from the model, or `none`.
+
+### Sit the presenters in a room
+
+Add `"set": "podcast"` to `project.json` and the presenters sit in the
+armchairs of a photographed room (`sets/podcast/`) instead of standing in front
+of the drawn backdrop. Titles and graphics appear on the room's TV.
+
+- The camera cuts by itself: wide to show both, close on whoever speaks. Put `"shot": "wide"` or `"shot": "close"` on a line to choose.
+- Speakers look at each other, and at the viewer in the middle of a longer line. Hands rest on the legs, with a short gesture on longer lines (`"gesture": "none"` leaves it out).
+- `colors` on a cast member tints the model's materials: `"colors": { "Trousers": "#a8977c", "Shoes": "#5b5147" }`.
+
+A set is a folder with the empty room (`room.jpg`), the parts that stand in front
+of the presenters on a transparent background (`front.png`, cut out by
+`tools/sets/cut_front.py`) and `set.json`, which holds the places of the TV,
+seats, shadows and camera.
 
 ### Scene types
 
@@ -109,6 +124,19 @@ file still renders, with a generic mouth movement and an estimated length.
 Only clone a voice with the speaker's permission. This repository is public,
 so the reference clips and spoken lines in it are public too.
 
+### Lip-sync
+
+`tools/voices/lipsync.py` works out which sound is spoken on every frame, so the
+lips close on M, B and P and round on OO. It uses Windows' built-in speech
+engine, so it runs on Windows only; the files it writes work everywhere. Run it
+after the voices are made or changed:
+
+```bash
+python tools/voices/lipsync.py --project hello-world
+```
+
+A line without these shapes gets a mouth that follows loudness.
+
 ## Avatars
 
 Each folder in `avatars/` holds a rigged `avatar.glb` and an `avatar.json`
@@ -133,6 +161,7 @@ software WebGL, at roughly two to four frames a second.
 
 ```
 avatars/    presenter models and their settings
+sets/       photographed rooms to sit in
 voices/     reference clips for voice cloning
 content/    one folder per project: project.json, video scripts, voices/
 src/engine  timeline, stage and camera, backdrop, captions, theme

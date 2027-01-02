@@ -10,4 +10,6 @@ __pycache__
 public/avatars
 public/voices
 public/content
+public/sets
 src/generated
+.venv

@@ -114,7 +114,15 @@ def main():
         return
 
     import torch
+    import torchaudio
     from f5_tts.api import F5TTS
+
+    def load_wav(path, *_, **__):
+        """Read the reference clip without FFmpeg, which torchaudio would otherwise need on Windows."""
+        data, rate = sf.read(path, dtype="float32", always_2d=True)
+        return torch.from_numpy(data.T), rate
+
+    torchaudio.load = load_wav
 
     print("Device:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU (slow)")
     tts = F5TTS(model="F5TTS_v1_Base")

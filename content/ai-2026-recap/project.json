@@ -1,0 +1,26 @@
+{
+  "title": "AI in 2026: What Actually Changed",
+  "description": "A recap of AI in 2026, told by TK and CK in six beats.",
+  "cast": [
+    {
+      "id": "tk",
+      "avatar": "plaid",
+      "voice": "kt",
+      "side": "right",
+      "color": "#f08a4b",
+      "colors": { "Skin": "#ecd3c3", "Trousers": "#a8977c", "Shoes": "#5b5147", "Soles": "#d9d0bd", "Hair": "#75665d" }
+    },
+    {
+      "id": "ck",
+      "avatar": "polo",
+      "voice": "ck",
+      "side": "left",
+      "color": "#e0526a",
+      "colors": { "Skin": "#e6cbb9", "Trousers": "#33363f", "Shoes": "#5b5147", "Hair": "#75665d" }
+    }
+  ],
+  "theme": { "preset": "night" },
+  "set": "podcast",
+  "music": { "file": "audio/bed.mp3", "volume": 0.06 },
+  "videos": [{ "id": "beat-01", "file": "beat-01.json", "formats": ["16x9"], "farewell": false }]
+}

@@ -3,10 +3,10 @@
 // Runs before the Studio, a render or a type-check.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildTimeline, listAvatars, listProjects, ROOT, SIZES } from "./lib.mjs";
+import { buildTimeline, listAvatars, listProjects, readJson, ROOT, SIZES } from "./lib.mjs";
 
 const pub = join(ROOT, "public");
-for (const d of ["avatars", "voices", "content"]) rmSync(join(pub, d), { recursive: true, force: true });
+for (const d of ["avatars", "voices", "content", "sets"]) rmSync(join(pub, d), { recursive: true, force: true });
 
 const avatars = listAvatars();
 mkdirSync(join(pub, "avatars"), { recursive: true });
@@ -14,6 +14,18 @@ for (const a of Object.values(avatars)) {
   cpSync(join(ROOT, "avatars", a.id, a.file), join(pub, "avatars", `${a.id}.glb`));
   a.url = `avatars/${a.id}.glb`;
 }
+
+/** A photographed room from sets/, with its pictures copied to public/. */
+const loadSet = (id) => {
+  const dir = join(ROOT, "sets", id);
+  if (!existsSync(dir)) throw new Error(`There is no set "${id}" in sets/`);
+  const set = readJson(join(dir, "set.json"));
+  for (const k of ["room", "front"]) {
+    cpSync(join(dir, set[k]), join(pub, "sets", id, set[k]));
+    set[k] = `sets/${id}/${set[k]}`;
+  }
+  return set;
+};
 
 const projects = {};
 let voiced = 0;
@@ -41,9 +53,9 @@ for (const p of listProjects()) {
     for (const f of v.formats ?? ["16x9"]) if (!SIZES[f]) throw new Error(`${p.id}/${v.file}: unknown format "${f}" (use ${Object.keys(SIZES).join(", ")})`);
     const t = buildTimeline(p, v);
     for (const s of t.scenes) for (const l of s.lines) l.voiceFile ? voiced++ : unvoiced++;
-    videos[v.id] = { id: v.id, formats: v.formats ?? ["16x9"], ...t };
+    videos[v.id] = { id: v.id, formats: v.formats ?? ["16x9"], farewell: v.farewell ?? true, ...t };
   }
-  projects[p.id] = { id: p.id, title: p.title, cast: p.cast, dial: p.dial ?? null, music: p.music ?? { file: "audio/bed.mp3", volume: 0.13 }, theme: p.theme ?? {}, videos };
+  projects[p.id] = { id: p.id, title: p.title, cast: p.cast, dial: p.dial ?? null, music: p.music ?? { file: "audio/bed.mp3", volume: 0.13 }, theme: p.theme ?? {}, set: p.set ? loadSet(p.set) : null, videos };
 }
 
 mkdirSync(join(ROOT, "src", "generated"), { recursive: true });

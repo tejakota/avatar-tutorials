@@ -1,0 +1,15 @@
+{
+  "name": "Podcast room",
+  "description": "Two leather armchairs, microphones and a wall TV. room.jpg is the empty room; front.png holds what stands in front of the presenters.",
+  "size": [2576, 1449],
+  "room": "room.jpg",
+  "front": "front.png",
+  "tv": [937, 180, 1638, 570],
+  "camera": { "horizon": 464, "focal": 2340, "height": 1.24, "distance": 3.6 },
+  "scale": 1.0,
+  "seats": {
+    "left": { "x": -0.9, "z": -0.14, "hip": 0.585, "turn": 0.46, "face": [728, 440] },
+    "right": { "x": 0.91, "z": -0.14, "hip": 0.585, "turn": -0.46, "face": [1854, 440] }
+  },
+  "shadows": [[715, 990, 520, 120, 0.5], [715, 800, 420, 420, 0.35], [690, 1392, 190, 50, 0.75], [912, 1352, 210, 50, 0.75], [1867, 990, 520, 120, 0.5], [1867, 800, 420, 420, 0.35], [1690, 1328, 210, 50, 0.75], [1898, 1366, 190, 50, 0.75]]
+}

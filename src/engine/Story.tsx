@@ -4,6 +4,7 @@ import { Captions } from "./Captions";
 import { loadVideo } from "./content";
 import { Finish, Sky } from "./Sky";
 import { Stage } from "./Stage";
+import { Studio } from "./Studio";
 import { useTheme } from "./theme";
 import type { Ctx } from "./types";
 import { BH, BW } from "./ui";
@@ -24,6 +25,7 @@ export const Story: React.FC<StoryProps> = ({ project, video }) => {
   const total = ctx.video.total;
   const music = ctx.project.music;
   const level = music ? interpolate(frame, [0, 40, total - 70, total - 6], [0, music.volume, music.volume, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  if (ctx.project.set) return <Studio ctx={ctx} set={ctx.project.set} />;
   const boardScale = Math.min(1, (width - 100) / BW);
   return (
     <AbsoluteFill style={{ background: palette.fade }}>

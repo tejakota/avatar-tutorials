@@ -12,13 +12,15 @@ export type Line = {
   end: number;
   voiceFile: string | null;
   mouth: number[] | null;
+  /** Mouth shapes for every frame, sound by sound, when tools/voices/lipsync.py has been run. */
+  sounds: { shapes: string[]; frames: number[][] } | null;
   [field: string]: unknown;
 };
 export type Scene = { type: string; index: number; from: number; to: number; lines: Line[]; [field: string]: unknown };
 /** What is on the graphics panel for a stretch of time: one scene, or a run of merged ones. */
 export type Block = { type: string; from: number; to: number; scenes: number[] };
-export type Video = { id: string; formats: string[]; fps: number; total: number; scenes: Scene[]; blocks: Block[] };
-export type CastMember = { id: string; avatar: string; voice?: string; side: "left" | "right"; color: string };
+export type Video = { id: string; formats: string[]; farewell: boolean; fps: number; total: number; scenes: Scene[]; blocks: Block[] };
+export type CastMember = { id: string; avatar: string; voice?: string; side: "left" | "right"; color: string; /** Tints for the model's materials, by name. */ colors?: Record<string, string> };
 export type Project = {
   id: string;
   title: string;
@@ -26,7 +28,21 @@ export type Project = {
   dial: { labels: string[] } | null;
   music: { file: string; volume: number } | null;
   theme: Record<string, string | number>;
+  /** A room from sets/ to sit in, instead of the drawn backdrop. */
+  set: StudioSet | null;
   videos: Record<string, Video>;
+};
+type SeatPlace = { x: number; z: number; hip: number; turn: number; face: [number, number] };
+/** A photographed room. Places in the picture use the coordinates of `size`; seats and camera are in metres. */
+export type StudioSet = {
+  size: [number, number];
+  room: string;
+  front: string;
+  tv: [number, number, number, number];
+  camera: { horizon: number; focal: number; height: number; distance: number };
+  seats: { left: SeatPlace; right: SeatPlace };
+  scale?: number;
+  shadows: [number, number, number, number, number][];
 };
 export type AvatarDef = {
   id: string;

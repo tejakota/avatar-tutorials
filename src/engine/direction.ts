@@ -69,7 +69,7 @@ export const beatsFor = (ctx: Pick<Ctx, "video" | "lines">, member: CastMember):
   }
   const end = ctx.lines[ctx.lines.length - 1].end;
   const bye = member.side === "right" ? def.clips.gestures.cheer : def.clips.gestures.wave;
-  if (bye) beats.push({ clip: bye, from: end + 14, fade: 12 });
+  if (bye && ctx.video.farewell) beats.push({ clip: bye, from: end + 14, fade: 12 });
   return beats.sort((a, b) => a.from - b.from);
 };
 
@@ -82,4 +82,11 @@ export const mouthFor = (ctx: Pick<Ctx, "lines">, speaker: string, frame: number
   const a = l.mouth[i] ?? 0;
   const b = l.mouth[i + 1] ?? a;
   return Math.min(1, 0.6 * a + 0.4 * b);
+};
+
+/** The mouth shapes of the sound being made on this frame, or null when the line has none worked out. */
+export const mouthShapesFor = (ctx: Pick<Ctx, "lines">, speaker: string, frame: number): Record<string, number> | null => {
+  const l = ctx.lines.find((x) => x.speaker === speaker && frame >= x.from && frame < x.end);
+  const now = l?.sounds?.frames[frame - l.from];
+  return l?.sounds && now ? Object.fromEntries(l.sounds.shapes.map((n, i) => [n, now[i]])) : null;
 };

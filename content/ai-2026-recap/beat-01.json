@@ -1,0 +1,28 @@
+{
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "2026 AI Recap",
+      "kicker": "REAL ONLY",
+      "lines": [
+        {
+          "id": "b01-1",
+          "speaker": "tk",
+          "say": "Okay, CK, be honest with me. Was twenty twenty-six just another year of AI hype, or did anything actually change in the real world?",
+          "caption": "Okay, CK, be honest with me. Was 2026 just another year of AI hype, or did anything actually change in the real world?"
+        },
+        {
+          "id": "b01-2",
+          "speaker": "ck",
+          "say": "It really changed, TK. If twenty twenty-four and twenty twenty-five were about better chatbots, twenty twenty-six was the year AI left the chat box and started doing real software engineering, lab science and serious math.",
+          "caption": "It really changed, TK. If 2024 and 2025 were about better chatbots, 2026 was the year AI left the chat box and started doing real software engineering, lab science and serious math."
+        },
+        {
+          "id": "b01-3",
+          "speaker": "tk",
+          "say": "Alright, I'm listening. Prove it. No buzzwords."
+        }
+      ]
+    }
+  ]
+}

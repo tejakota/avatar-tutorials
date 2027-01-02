@@ -4,7 +4,7 @@
 //   node scripts/render.mjs <id> --chunk 2/5              only that part, to out/chunks/ (CI)
 //   node scripts/render.mjs <id> --assemble               join the parts and add the sound (CI)
 // A video is rendered in parts so an interrupted run can pick up where it stopped.
-// Environment: BROWSER_EXECUTABLE (a Chrome to use), GL (default swangle), CONCURRENCY, CHUNK (frames per part).
+// Environment: BROWSER_EXECUTABLE (a Chrome to use), GL (default swangle, or angle on Windows), CONCURRENCY, CHUNK (frames per part).
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,11 +22,12 @@ const run = (cmd, a) => {
   const r = spawnSync(cmd, a, { cwd: ROOT, stdio: "inherit" });
   if (r.status !== 0) throw new Error(`${cmd} ${a.slice(0, 3).join(" ")} failed`);
 };
-const remotion = (...a) => run("npx", ["remotion", ...a]);
+// Called through node, because "npx" cannot be started directly on Windows.
+const remotion = (...a) => run(process.execPath, [join(ROOT, "node_modules", "@remotion", "cli", "remotion-cli.js"), ...a]);
 const browser = process.env.BROWSER_EXECUTABLE ? [`--browser-executable=${process.env.BROWSER_EXECUTABLE}`] : [];
-const common = [`--gl=${process.env.GL || "swangle"}`, ...browser, ...(process.env.CONCURRENCY ? [`--concurrency=${process.env.CONCURRENCY}`] : [])];
+const common = [`--gl=${process.env.GL || (process.platform === "win32" ? "angle" : "swangle")}`, ...browser, ...(process.env.CONCURRENCY ? [`--concurrency=${process.env.CONCURRENCY}`] : [])];
 
-run("node", ["scripts/prepare.mjs"]);
+run(process.execPath, ["scripts/prepare.mjs"]);
 if (!flag("assemble") || !existsSync(bundle)) remotion("bundle", "--out-dir", bundle);
 const content = readJson(join(ROOT, "src", "generated", "content.json"));
 const all = listCompositions();

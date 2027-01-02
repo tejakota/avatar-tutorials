@@ -3,9 +3,10 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 export const FPS = 30;
-export const ROOT = new URL("..", import.meta.url).pathname;
+export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 export const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const dirs = (p) =>
   existsSync(p)
@@ -83,6 +84,16 @@ export const measureVoice = (path) => {
   return { seconds: samples.length / rate, mouth: env.map((v) => +Math.min(1, Math.sqrt(v / peak) * 1.15).toFixed(2)) };
 };
 
+/** Mouth shapes from tools/voices/lipsync.py, if they were made from this exact voice file. */
+const mouthShapes = (wav) => {
+  const path = wav.replace(/\.wav$/, ".mouth.json");
+  if (!existsSync(path)) return null;
+  const { voice, shapes, frames } = readJson(path);
+  if (voice === createHash("sha1").update(readFileSync(wav)).digest("hex").slice(0, 16)) return { shapes, frames };
+  console.warn(`${path} was made from another recording. Run tools/voices/lipsync.py again.`);
+  return null;
+};
+
 const LEAD = { normal: { title: 56, default: 32 }, fast: { title: 44, default: 23 } };
 const TAIL = { normal: 80, fast: 54 };
 const GAP = 9;
@@ -115,6 +126,7 @@ export const buildTimeline = (project, video, merge = ["chapter"]) => {
         end: f + dur,
         voiceFile: voice ? `voices/${project.id}/${l.id}.wav` : null,
         mouth: voice ? voice.mouth : null,
+        sounds: voice ? mouthShapes(wav) : null,
       };
       lines.push(line);
       scene.lines.push(line);
