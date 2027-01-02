@@ -15,7 +15,7 @@ is the smallest one.
 2. Press **Run workflow**. Leave the fields at `all`, or name a project, a video and a format.
 3. When the run finishes, download the MP4s from the **Artifacts** list at the bottom of the run page. Each video is its own artifact, named `<project>-<video>-<format>`.
 
-A push to `main` that touches the content, avatars, voices or code starts the same run.
+A push to `main` or `tk-branch` that touches the content, avatars, voices or code starts the same run.
 
 How the run works:
 

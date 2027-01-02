@@ -30,7 +30,7 @@ on:
         type: boolean
         default: true
   push:
-    branches: [main]
+    branches: [main, tk-branch]
     paths:
       - "content/**"
       - "avatars/**"
