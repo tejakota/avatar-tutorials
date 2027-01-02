@@ -36,6 +36,8 @@ export type AvatarDef = {
   clips: { idle: string; talk: string; gestures: Record<string, string> };
   face: {
     eyes: string[];
+    /** The head bone, tipped slightly so the face meets the camera. */
+    head?: string;
     blink: string[];
     browUp: string;
     mouth: { open: string; round: string; wide: string; small: string };

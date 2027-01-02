@@ -22,7 +22,7 @@ How the run works:
 | Job | What it does |
 | --- | --- |
 | Plan | Lists the chosen videos and splits each into parts of 900 frames |
-| Clone voices | Only if a line has no current voice file: speaks it with F5-TTS |
+| Clone voices | Only if a line is new or changed: speaks it with F5-TTS and saves the file to the repository |
 | Render parts | One machine per part, side by side |
 | Finish | Joins the parts, adds the sound, uploads the MP4 |
 
@@ -99,11 +99,12 @@ python tools/voices/generate.py --project hello-world
 On a machine without an NVIDIA GPU, install the CPU builds first:
 `pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu`.
 
-Only lines that are new or whose words changed are spoken again. The GitHub
-run does this for you on a CPU (about half a minute a line); tick
-**save_voices** to have it commit the new files so later runs skip the step.
-A line without a voice file still renders, with a generic mouth movement and
-an estimated length.
+Voice files are saved in the repository and reused. A line is spoken again
+only when its words or its speaker's voice change (`voices/manifest.json` in
+each project records what every file was made from). The GitHub run clones
+any missing or changed lines on a CPU (about half a minute a line) and commits
+them to the branch, so the next run skips the step. A line without a voice
+file still renders, with a generic mouth movement and an estimated length.
 
 Only clone a voice with the speaker's permission. This repository is public,
 so the reference clips and spoken lines in it are public too.

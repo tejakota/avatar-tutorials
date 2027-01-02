@@ -22,6 +22,8 @@ export type PresenterProps = {
   /** Eye direction, each −1..1: x toward the character's left, y up. */
   look?: [number, number];
   brows?: number;
+  /** Radians the head is tipped back from the clip's pose; a little keeps the face up toward the camera. */
+  headLift?: number;
   autoBlink?: boolean;
   position?: [number, number, number];
   rotationY?: number;
@@ -50,6 +52,7 @@ type Rig = {
   faces: THREE.Mesh[];
   browMeshes: THREE.Mesh[];
   eyes: { bone: THREE.Object3D; rest: THREE.Quaternion }[];
+  head: THREE.Object3D | null;
 };
 
 const build = (gltf: GLTF, def: AvatarDef): Rig => {
@@ -57,6 +60,9 @@ const build = (gltf: GLTF, def: AvatarDef): Rig => {
   const faces: THREE.Mesh[] = [];
   const browMeshes: THREE.Mesh[] = [];
   const eyes: Rig["eyes"] = [];
+  let head: THREE.Object3D | null = null;
+  // three.js strips these characters from node names when it loads a model.
+  const clean = (n: string) => n.replace(/[[\].:/]/g, "");
   root.traverse((o) => {
     const m = o as THREE.SkinnedMesh;
     if (m.isSkinnedMesh || (o as THREE.Mesh).isMesh) {
@@ -65,10 +71,10 @@ const build = (gltf: GLTF, def: AvatarDef): Rig => {
       if (dict && def.face.mouth.open in dict) faces.push(m);
       if (dict && def.face.browUp in dict) browMeshes.push(m);
     }
-    // three.js drops "." from node names when it loads a model.
-    if (def.face.eyes.some((n) => n === o.name || n.replace(/\./g, "") === o.name)) {
+    if (def.face.eyes.some((n) => clean(n) === o.name)) {
       eyes.push({ bone: o, rest: o.quaternion.clone() });
     }
+    if (def.face.head && clean(def.face.head) === o.name) head = o;
   });
   const mixer = new THREE.AnimationMixer(root);
   const actions = new Map<string, THREE.AnimationAction>();
@@ -82,7 +88,7 @@ const build = (gltf: GLTF, def: AvatarDef): Rig => {
     actions.set(c.name, a);
     durations.set(c.name, c.duration);
   }
-  return { root, mixer, actions, durations, faces, browMeshes, eyes };
+  return { root, mixer, actions, durations, faces, browMeshes, eyes, head };
 };
 
 const smooth = (a: number, b: number, x: number) => {
@@ -104,6 +110,7 @@ export const Presenter: React.FC<PresenterProps> = ({
   talking = false,
   look = [0, 0],
   brows = 0,
+  headLift = 0,
   autoBlink = true,
   position = [0, 0, 0],
   rotationY = 0,
@@ -162,6 +169,8 @@ export const Presenter: React.FC<PresenterProps> = ({
       play(i, 1);
     }
     rig.mixer.update(0);
+
+    if (rig.head && headLift) rig.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-headLift, 0, 0)));
 
     // Eyes: turn each eye bone about the head's up and side axes.
     const lx = Math.max(-1, Math.min(1, look[0]));

@@ -11,6 +11,10 @@ import type { Ctx } from "./types";
 /** How far each presenter stands from the middle, in world units. */
 const SIDE = 1.5;
 
+/** Applied to the presenter layer only, so faces and clothes read clearly against a pale backdrop. */
+const CONTRAST = 1.16;
+const SATURATION = 1.2;
+
 const Camera: React.FC<{ pos: [number, number, number]; target: [number, number, number] }> = ({ pos, target }) => {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   camera.position.set(...pos);
@@ -50,12 +54,12 @@ export const Stage: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
   const blur = tall ? Math.min(14, speed * 260) : 0;
 
   return (
-    <div style={{ position: "absolute", inset: 0, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
+    <div style={{ position: "absolute", inset: 0, filter: `contrast(${CONTRAST}) saturate(${SATURATION})${blur > 0.3 ? ` blur(${blur.toFixed(1)}px)` : ""}` }}>
       <ThreeCanvas width={width} height={height} gl={{ alpha: true, antialias: true }} camera={{ fov: 24, near: 0.1, far: 60 }} style={{ position: "absolute", inset: 0 }}>
         <Camera pos={pos} target={target} />
-        {/* Lit brightly from the front, level with the presenters: even faces, no top or bottom shading. */}
-        <ambientLight intensity={2.5} />
-        <directionalLight position={[0, 0.2, 6]} intensity={2.3} color="#fffaf4" />
+        {/* Lit from the front, level with the presenters: no top or bottom shading. A strong key over a lower fill gives the faces some shape. */}
+        <ambientLight intensity={1.7} />
+        <directionalLight position={[0, 0.2, 6]} intensity={3.1} color="#fffaf4" />
         {ctx.project.cast.map((member, i) => {
           const right = member.side === "right";
           const sign = right ? 1 : -1;
@@ -67,7 +71,8 @@ export const Stage: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
               avatar={avatarDef(member.avatar)}
               beats={beatsFor(ctx, member)}
               talking={mouthFor(ctx, member.id, frame)}
-              look={[ctx.project.cast.length > 1 ? toOther : 0, 0.02]}
+              look={[ctx.project.cast.length > 1 ? toOther : 0, tall ? 0.25 : 0.15]}
+              headLift={tall ? 0.18 : 0.12}
               brows={0.25 * Math.max(0, focus * sign)}
               position={[sign * SIDE, 0, 0]}
               rotationY={(tall ? 0.1 : 0.34) * -sign}

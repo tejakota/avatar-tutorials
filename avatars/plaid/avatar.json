@@ -18,6 +18,7 @@
     }
   },
   "face": {
+    "head": "mixamorig:Head",
     "eyes": [
       "Eye.L",
       "Eye.R"
