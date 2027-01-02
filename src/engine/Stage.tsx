@@ -5,7 +5,7 @@ import type { PerspectiveCamera } from "three";
 import { Presenter } from "../avatars/Presenter";
 import { avatarDef } from "./content";
 import { beatsFor, focusAt, mouthFor } from "./direction";
-import { inOut, mix, prog } from "./theme";
+import { C, inOut, mix, prog } from "./theme";
 import type { Ctx } from "./types";
 
 /** How far each presenter stands from the middle, in world units. */
@@ -52,9 +52,14 @@ export const Stage: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
     target = [x, mix(1.45, 1.2, open), 0];
   }
   const blur = tall ? Math.min(14, speed * 260) : 0;
+  // A thin line around each presenter's silhouette, so pale skin does not melt into a pale backdrop.
+  const w = Math.max(1.5, Math.min(width, height) / 540).toFixed(1);
+  const outline = C.outline
+    ? ` drop-shadow(${w}px 0 0 ${C.outline}) drop-shadow(-${w}px 0 0 ${C.outline}) drop-shadow(0 ${w}px 0 ${C.outline}) drop-shadow(0 -${w}px 0 ${C.outline})`
+    : "";
 
   return (
-    <div style={{ position: "absolute", inset: 0, filter: `contrast(${CONTRAST}) saturate(${SATURATION})${blur > 0.3 ? ` blur(${blur.toFixed(1)}px)` : ""}` }}>
+    <div style={{ position: "absolute", inset: 0, filter: `contrast(${CONTRAST}) saturate(${SATURATION})${outline}${blur > 0.3 ? ` blur(${blur.toFixed(1)}px)` : ""}` }}>
       <ThreeCanvas width={width} height={height} gl={{ alpha: true, antialias: true }} camera={{ fov: 24, near: 0.1, far: 60 }} style={{ position: "absolute", inset: 0 }}>
         <Camera pos={pos} target={target} />
         {/* Lit from the front, level with the presenters: no top or bottom shading. A strong key over a lower fill gives the faces some shape. */}

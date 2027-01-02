@@ -25,6 +25,7 @@ export const PRESETS = {
     fade: "#f4efff",
     vignette: "rgba(120,88,214,0.20)",
     floor: "rgba(109,61,245,0.16)",
+    outline: "#3f2f86",
     grain: 0.05,
   },
   night: {
@@ -49,6 +50,7 @@ export const PRESETS = {
     fade: "#000000",
     vignette: "rgba(0,0,0,0.55)",
     floor: "rgba(255,214,150,0.20)",
+    outline: "",
     grain: 0.07,
   },
 };
