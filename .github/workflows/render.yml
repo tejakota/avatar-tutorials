@@ -124,7 +124,7 @@ jobs:
   render:
     name: ${{ matrix.job.label }}
     needs: [plan, voices]
-    if: always() && needs.plan.result == 'success' && (needs.voices.result == 'success' || needs.voices.result == 'skipped')
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.voices.result == 'success' || needs.voices.result == 'skipped') }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -159,7 +159,7 @@ jobs:
   assemble:
     name: Finish ${{ matrix.comp.id }}
     needs: [plan, voices, render]
-    if: always() && needs.render.result == 'success'
+    if: ${{ !cancelled() && needs.render.result == 'success' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
