@@ -22,10 +22,11 @@ const wave = (w: number, base: number, amp: number, len: number, phase: number, 
   return `${d} L ${w} ${h} Z`;
 };
 
-export const Sky: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
+export const Sky: React.FC<{ ctx: Ctx; size?: [number, number] }> = ({ ctx, size }) => {
   const total = ctx.video.total;
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const video = useVideoConfig();
+  const [width, height] = size ?? [video.width, video.height];
   const layers = useMemo(
     () => [
       { s: dots("far", 220, width * 1.3, height * 1.3, 0.6, C.dots, C.dotsAlt), v: 0.05 },

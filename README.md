@@ -43,7 +43,7 @@ Copy `content/hello-world` to `content/<your-project>` and edit two files.
 - `avatar` is a folder in `avatars/`, `voice` a folder in `voices/`.
 - One or two cast members; `side` is `left` or `right`. `color` tints that speaker's captions and cards.
 - `formats`: `16x9`, `9x16`, `1x1`, `4x5`. Add `"pace": "fast"` to a video for shorter pauses (Shorts).
-- Optional: `"theme": { "preset": "light" }` (or `"night"`, plus any colour from `src/engine/theme.ts`), `"dial": { "labels": [...] }` for the ring, `"music": { "file": "audio/bed.mp3", "volume": 0.13 }` or `"music": null`.
+- Optional: `"theme": { "preset": "light" }` (or `"night"`, plus any colour from `src/engine/theme.ts`), `"set": "studio"` for the news-desk set (leave it out for presenters standing beside the board), `"music": { "file": "audio/bed.mp3", "volume": 0.13 }` or `"music": null`.
 
 **The video file** is a list of scenes, each with the lines spoken during it:
 
@@ -71,11 +71,11 @@ a clip name from the model, or `none`.
 
 | `type` | Shows | Scene fields | Line fields |
 | --- | --- | --- | --- |
-| `title` | A large heading with a label under it | `heading`, `kicker`, `dial` | `tagline` |
+| `title` | A large heading with a label under it | `heading`, `kicker` | `tagline` |
 | `list` | A row of icon tiles, each explained in turn | `heading` | `item` `{ name, text, color, icon }`, `banner` |
 | `chapter` | A header card with progress, and up to two cards per line. Chapters in a row share the header | `title`, `subtitle`, `number`, `of` | `track`, `trackColor`, `cards` `[[tag, text], ...]` |
 | `points` | A heading and points that stack up | `heading`, `accent` | `card` `[tag, text]` |
-| `outro` | Closing messages, one at a time | `dial` | `headline`, `sub` |
+| `outro` | Closing messages, one at a time | | `headline`, `sub` |
 
 `*Stars*` in a heading highlight those words. Icons: `flame`, `shield`, `coin`,
 `ballot`, `chip`, `star`, `check`, `book`, `bulb`, `gear`.
@@ -145,3 +145,9 @@ public/     fonts, music, sound effects
 
 Built on [Remotion](https://www.remotion.dev), which is free for individuals
 and small teams and needs a licence for larger companies.
+
+## The studio set
+
+With `"set": "studio"` in `project.json` the presenters sit behind a news desk, and every scene plays on the display on the wall behind them. The camera is directed for you (`src/engine/camera.ts`): a wide shot opens each scene, a close-up goes to whoever starts a chapter, then the shot moves to the display with the speaker in the foreground, and it drifts slowly throughout. The presenters look at the camera, and the one who is listening turns to the one who is speaking.
+
+Captions show what is being said. When a line's `caption` is shorter than its `say`, the caption appears once the extra spoken words are over, so you can say a month or a name aloud without printing it.

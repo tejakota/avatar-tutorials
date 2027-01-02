@@ -26,6 +26,8 @@ export type Project = {
   dial: { labels: string[] } | null;
   music: { file: string; volume: number } | null;
   theme: Record<string, string | number>;
+  /** "studio": anchors at a news desk with the graphics on a display. "stage": presenters standing either side of the graphics. */
+  set: "studio" | "stage";
   videos: Record<string, Video>;
 };
 export type AvatarDef = {

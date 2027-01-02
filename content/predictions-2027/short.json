@@ -4,7 +4,6 @@
       "type": "title",
       "heading": "2027",
       "kicker": "PREDICTED IN 60 SECONDS",
-      "dial": true,
       "lines": [
         {
           "id": "s01",
@@ -15,8 +14,8 @@
         {
           "id": "s02",
           "speaker": "ck",
-          "say": "No stars. Just data.",
-          "tagline": "No stars. Just data."
+          "say": "No guesswork. Just data.",
+          "tagline": "No guesswork. Just data."
         }
       ]
     },
@@ -30,7 +29,7 @@
           "id": "s03",
           "speaker": "kt",
           "say": "January. The strongest El Niño on record peaks, and a new U.S. Congress turns on the White House.",
-          "caption": "January. The strongest El Niño on record peaks, and a new US Congress turns on the White House.",
+          "caption": "The strongest El Niño on record peaks, and a new US Congress turns on the White House.",
           "track": "NEWS",
           "cards": [
             [
@@ -55,7 +54,7 @@
           "id": "s04",
           "speaker": "ck",
           "say": "March. India's first digital census counts about one point four eight billion people.",
-          "caption": "March. India's first digital census counts about 1.48 billion people.",
+          "caption": "India's first digital census counts about 1.48 billion people.",
           "track": "TECHNOLOGY",
           "cards": [
             [
@@ -82,7 +81,8 @@
               "11 APR",
               "France votes"
             ]
-          ]
+          ],
+          "caption": "France votes, and Le Pen leads the first round."
         }
       ]
     },
@@ -102,7 +102,8 @@
               "WWDC",
               "Apple smart glasses"
             ]
-          ]
+          ],
+          "caption": "Apple shows its first smart glasses."
         }
       ]
     },
@@ -116,7 +117,7 @@
           "id": "s07",
           "speaker": "kt",
           "say": "August second. The longest solar eclipse on land this century darkens Egypt.",
-          "caption": "August 2nd. The longest solar eclipse on land this century darkens Egypt.",
+          "caption": "The longest solar eclipse on land this century darkens Egypt.",
           "track": "NEWS",
           "cards": [
             [
@@ -137,7 +138,7 @@
           "id": "s08",
           "speaker": "ck",
           "say": "September. Open A.I. goes public, and the twentieth anniversary iPhone arrives.",
-          "caption": "September. OpenAI goes public, and the 20th-anniversary iPhone arrives.",
+          "caption": "OpenAI goes public, and the 20th-anniversary iPhone arrives.",
           "track": "TECHNOLOGY",
           "cards": [
             [
@@ -168,7 +169,8 @@
               "4TH TERM",
               "Xi Jinping"
             ]
-          ]
+          ],
+          "caption": "Xi Jinping takes a fourth term."
         }
       ]
     },
@@ -182,7 +184,7 @@
           "id": "s10",
           "speaker": "ck",
           "say": "December. Smartphone sales fall below one billion, and twenty twenty-seven ends as one of the hottest years ever recorded.",
-          "caption": "December. Smartphone sales fall below one billion, and 2027 ends as one of the hottest years ever recorded.",
+          "caption": "Smartphone sales fall below one billion, and 2027 ends as one of the hottest years ever recorded.",
           "track": "TECHNOLOGY",
           "cards": [
             [
@@ -199,7 +201,6 @@
     },
     {
       "type": "outro",
-      "dial": true,
       "lines": [
         {
           "id": "s11",

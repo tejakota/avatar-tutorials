@@ -33,10 +33,15 @@ export const Captions: React.FC<{ ctx: Ctx }> = ({ ctx }) => {
   if (!line) return null;
   const parts = chunks(line.caption, tall ? 30 : 52);
   const total = parts.reduce((a, p) => a + p.length + 6, 0);
-  let t0 = line.from;
+  // Words spoken before the caption's text begins (a chapter name, say) are left to the voice.
+  const lead = Math.max(0, 1 - line.caption.split(/\s+/).length / line.say.split(/\s+/).length);
+  const start = line.from + (lead > 0.08 ? Math.round(lead * line.dur) : 0);
+  if (frame < start) return null;
+  const span = line.end - start;
+  let t0 = start;
   let text = parts[parts.length - 1];
   for (const p of parts) {
-    const d = ((p.length + 6) / total) * line.dur;
+    const d = ((p.length + 6) / total) * span;
     if (frame < t0 + d) {
       text = p;
       break;

@@ -43,7 +43,7 @@ for (const p of listProjects()) {
     for (const s of t.scenes) for (const l of s.lines) l.voiceFile ? voiced++ : unvoiced++;
     videos[v.id] = { id: v.id, formats: v.formats ?? ["16x9"], ...t };
   }
-  projects[p.id] = { id: p.id, title: p.title, cast: p.cast, dial: p.dial ?? null, music: p.music ?? { file: "audio/bed.mp3", volume: 0.13 }, theme: p.theme ?? {}, videos };
+  projects[p.id] = { id: p.id, title: p.title, cast: p.cast, dial: p.dial ?? null, music: p.music ?? { file: "audio/bed.mp3", volume: 0.13 }, theme: p.theme ?? {}, set: p.set === "stage" ? "stage" : "studio", videos };
 }
 
 mkdirSync(join(ROOT, "src", "generated"), { recursive: true });

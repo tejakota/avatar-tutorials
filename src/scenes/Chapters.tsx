@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
 import { C, DISPLAY, inOut, inQuart, mix, prog } from "../engine/theme";
 import type { Ctx, Line, SceneProps } from "../engine/types";
-import { accentText, CardRow, Chip, Dial, float, Panel, rise } from "../engine/ui";
+import { accentText, CardRow, Chip, float, Panel, rise } from "../engine/ui";
 
 type CardT = [string, string];
 
@@ -24,7 +24,7 @@ const Cards: React.FC<{ ctx: Ctx; line: Line; until: number }> = ({ ctx, line, u
           dir={dir}
           out={out}
           bob={float(frame, k + 1)}
-          p={prog(frame, line.from + 8 + Math.round(k * line.dur * 0.44), 26)}
+          p={prog(frame, line.from + 40 + Math.round(k * (line.dur - 40) * 0.42), 26)}
         />
       ))}
     </div>
@@ -33,9 +33,9 @@ const Cards: React.FC<{ ctx: Ctx; line: Line; until: number }> = ({ ctx, line, u
 
 /**
  * A chapter (a month, a lesson, a step). Chapters that follow one another
- * share the panel: the header card stays, its title rolls over, the progress
- * bar fills and the dial turns to the next.
- * Scene fields: `title`, `subtitle`, `number` and `of` (shown as "03 / 12"; `number` also sets the dial and the bar).
+ * share the panel: the header card stays, its title rolls over, and the
+ * progress ring and bar fill up.
+ * Scene fields: `title`, `subtitle`, `number` and `of` (the ring shows "03 of 12").
  * Line fields: `track` (a label such as NEWS), `trackColor`, `cards` (up to two [tag, text] pairs).
  */
 export const Chapters: React.FC<SceneProps> = ({ ctx, scenes }) => {
@@ -47,7 +47,6 @@ export const Chapters: React.FC<SceneProps> = ({ ctx, scenes }) => {
   const cur = [...g.lines].reverse().find((l) => l.from - 12 <= frame) ?? g.lines[0];
   const color = String(cur.trackColor ?? ctx.colorOf(cur.speaker));
   const count = Number(scenes[0].of ?? scenes.length);
-  const labels = ctx.project.dial?.labels ?? Array.from({ length: count }, () => "");
   return (
     <>
       <Panel
@@ -55,9 +54,24 @@ export const Chapters: React.FC<SceneProps> = ({ ctx, scenes }) => {
         radius={52}
         style={{ position: "absolute", left: 0, right: 0, top: 0, height: 292, overflow: "hidden", translate: `0px ${float(frame, 0, 3).toFixed(1)}px` }}
       >
-        <div style={{ position: "absolute", right: 34, top: 36, width: 220, height: 220, borderRadius: 999, background: `${color}14`, border: `1.5px solid ${color}33` }}>
-          <Dial size={176} labels={labels} at={at} spin={-frame / 2} tint={color} style={{ position: "absolute", left: 22, top: 22 }} />
-        </div>
+        <svg width={220} height={220} viewBox="-110 -110 220 220" style={{ position: "absolute", right: 34, top: 30 }}>
+          <circle r={92} fill={`${color}12`} stroke={`${color}30`} strokeWidth={14} />
+          <circle
+            r={92}
+            fill="none"
+            stroke={color}
+            strokeWidth={14}
+            strokeLinecap="round"
+            strokeDasharray={`${(((at + 1) / count) * 578).toFixed(1)} 578`}
+            transform="rotate(-90)"
+          />
+          <text y={22} textAnchor="middle" fontFamily={DISPLAY} fontWeight={800} fontSize={78} fill={C.ink}>
+            {String(Math.round(at) + 1).padStart(2, "0")}
+          </text>
+          <text y={56} textAnchor="middle" fontFamily={DISPLAY} fontWeight={600} fontSize={24} fill={color}>
+            of {count}
+          </text>
+        </svg>
         {scenes.map((s) => {
           if (frame < s.from - 2 || frame > s.to + 10) return null;
           const a = prog(frame, s.from + 6, 24);
@@ -84,12 +98,6 @@ export const Chapters: React.FC<SceneProps> = ({ ctx, scenes }) => {
           );
         })}
         <div style={{ position: "absolute", left: 44, top: 30, display: "flex", gap: 14, alignItems: "center" }}>
-          {g.number ? (
-            <Chip color={C.ink} size={26}>
-              {String(g.number).padStart(2, "0")}
-              {g.of ? ` / ${g.of}` : ""}
-            </Chip>
-          ) : null}
           {g.lines.map((l, i) => {
             if (!l.track) return null;
             const a = prog(frame, l.from - 12, 18);
@@ -105,7 +113,7 @@ export const Chapters: React.FC<SceneProps> = ({ ctx, scenes }) => {
                 color={String(l.trackColor ?? ctx.colorOf(l.speaker))}
                 style={{
                   position: i ? "absolute" : "relative",
-                  left: i ? (g.number ? 172 : 0) : undefined,
+                  left: i ? 0 : undefined,
                   opacity: a * (1 - z),
                   translate: `${((1 - a) * -24 + z * 24).toFixed(1)}px 0px`,
                 }}

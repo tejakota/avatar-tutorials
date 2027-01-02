@@ -103,7 +103,11 @@ export const buildTimeline = (project, video, merge = ["chapter"]) => {
     f += LEAD[pace][raw.type] ?? LEAD[pace].default;
     for (const l of rawLines) {
       const wav = join(project.dir, "voices", `${l.id}.wav`);
-      const voice = existsSync(wav) ? measureVoice(wav) : null;
+      // A file made from different words is stale: leave it out until it is spoken again.
+      const castVoice = project.cast.find((c) => c.id === l.speaker)?.voice;
+      const known = project.voiceManifest?.[l.id];
+      const current = existsSync(wav) && (!known || !castVoice || known === voiceHash(castVoice, l.say));
+      const voice = current ? measureVoice(wav) : null;
       const seconds = voice ? voice.seconds : l.say.split(/\s+/).length / 2.55 + 0.35;
       const dur = Math.round(seconds * FPS);
       const line = {

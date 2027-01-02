@@ -3,8 +3,7 @@
     {
       "type": "title",
       "heading": "2027",
-      "kicker": "THE YEAR FORETOLD",
-      "dial": true,
+      "kicker": "THE YEAR AHEAD",
       "lines": [
         {
           "id": "m01",
@@ -15,19 +14,19 @@
         {
           "id": "m02",
           "speaker": "ck",
-          "say": "We didn't read the stars for this. We read the data. But we'll tell it the way a horoscope would.",
-          "tagline": "Read from the data, not the stars"
+          "say": "This is a forecast built on data. Every prediction comes from scheduled events and published numbers.",
+          "tagline": "Built on scheduled events and published data"
         }
       ]
     },
     {
       "type": "list",
-      "heading": "Five forces rule *2027*",
+      "heading": "Five forces shaping *2027*",
       "lines": [
         {
           "id": "m03",
           "speaker": "kt",
-          "say": "Five forces rule this year."
+          "say": "Five forces will shape this year."
         },
         {
           "id": "m04",
@@ -108,8 +107,8 @@
         {
           "id": "m10",
           "speaker": "kt",
-          "say": "January, the month of confrontation. A new American Congress turns against the White House, and Nigeria votes on the sixteenth. The signs favour President Tinubu.",
-          "caption": "January, the month of confrontation. A new American Congress turns against the White House, and Nigeria votes on the 16th. The signs favour President Tinubu.",
+          "say": "January, the month of confrontation. A new American Congress turns against the White House, and Nigeria votes on the sixteenth. President Tinubu is the favourite.",
+          "caption": "A new American Congress turns against the White House, and Nigeria votes on the 16th. President Tinubu is the favourite.",
           "track": "NEWS",
           "cards": [
             [
@@ -162,7 +161,8 @@
               "FEB–MAR",
               "Uttar Pradesh and Punjab vote"
             ]
-          ]
+          ],
+          "caption": "The war in Ukraine enters its sixth year, and Uttar Pradesh and Punjab go to the polls."
         },
         {
           "id": "m13",
@@ -190,7 +190,7 @@
           "id": "m14",
           "speaker": "kt",
           "say": "March, the great count. India freezes the clock on its first digital census. The number will land near one point four eight billion.",
-          "caption": "March, the great count. India freezes the clock on its first digital census. The number will land near 1.48 billion.",
+          "caption": "India freezes the clock on its first digital census. The number will land near 1.48 billion.",
           "track": "NEWS",
           "cards": [
             [
@@ -243,7 +243,8 @@
               "25 APR",
               "Run-off too close to call"
             ]
-          ]
+          ],
+          "caption": "France votes. Marine Le Pen will lead the first round. The run-off is the most uncertain vote of the year."
         },
         {
           "id": "m17",
@@ -285,7 +286,8 @@
               "JAN–MAY",
               "Warmest start to a year"
             ]
-          ]
+          ],
+          "caption": "A new French president takes the oath, and the first five months go down as the warmest start to any year."
         },
         {
           "id": "m19",
@@ -327,7 +329,8 @@
               "24 JUN",
               "Women's World Cup opens in Brazil"
             ]
-          ]
+          ],
+          "caption": "Mexico's ruling party sweeps its midterms, and the Women's World Cup kicks off in Brazil."
         },
         {
           "id": "m21",
@@ -364,7 +367,8 @@
               "BY 24 JUL",
               "India elects a new President"
             ]
-          ]
+          ],
+          "caption": "India elects a new President, and the ruling alliance's candidate will win."
         },
         {
           "id": "m23",
@@ -392,7 +396,7 @@
           "id": "m24",
           "speaker": "kt",
           "say": "August, the darkened sun. On the second, the Moon hides the Sun for more than six minutes over Egypt. Millions will travel to see it.",
-          "caption": "August, the darkened sun. On the 2nd, the Moon hides the Sun for more than six minutes over Egypt. Millions will travel to see it.",
+          "caption": "On the 2nd, the Moon hides the Sun for more than six minutes over Egypt. Millions will travel to see it.",
           "track": "NEWS",
           "cards": [
             [
@@ -445,7 +449,8 @@
               "AT BEST",
               "A partial truce"
             ]
-          ]
+          ],
+          "caption": "Serious talks begin on Ukraine. Expect a partial truce at best, not a final peace."
         },
         {
           "id": "m27",
@@ -486,7 +491,8 @@
               "4TH TERM",
               "Xi Jinping at the Party Congress"
             ]
-          ]
+          ],
+          "caption": "Two World Cups begin, rugby and cricket. And in Beijing, Xi Jinping takes a fourth term."
         },
         {
           "id": "m29",
@@ -528,7 +534,8 @@
               "OUTCOME",
               "Money, not binding cuts"
             ]
-          ]
+          ],
+          "caption": "The climate summit meets in Addis Ababa. The nations will promise money, not binding cuts."
         },
         {
           "id": "m31",
@@ -560,7 +567,7 @@
           "id": "m32",
           "speaker": "kt",
           "say": "December, the verdict. Twenty twenty-seven ends as the hottest, or second hottest, year on record. And the world economy grows less than forecast.",
-          "caption": "December, the verdict. 2027 ends as the hottest or second-hottest year on record. And the world economy grows less than forecast.",
+          "caption": "2027 ends as the hottest or second-hottest year on record. And the world economy grows less than forecast.",
           "track": "NEWS",
           "cards": [
             [
@@ -631,7 +638,6 @@
     },
     {
       "type": "outro",
-      "dial": true,
       "lines": [
         {
           "id": "m38",

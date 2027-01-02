@@ -28,9 +28,9 @@ export const List: React.FC<SceneProps> = ({ ctx, scenes }) => {
           textAlign: "center",
           fontFamily: DISPLAY,
           fontWeight: 800,
-          fontSize: 84,
+          fontSize: 74,
+          whiteSpace: "nowrap",
           color: C.ink,
-          textWrap: "balance",
           ...rise(frame, lines[0].from - 6),
         }}
       >

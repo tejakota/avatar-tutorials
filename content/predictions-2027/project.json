@@ -1,6 +1,6 @@
 {
   "title": "2027 predictions",
-  "description": "News and technology forecasts for 2027, told month by month by two presenters.",
+  "description": "News and technology forecasts for 2027, month by month, presented by two anchors.",
   "cast": [
     {
       "id": "kt",
@@ -17,22 +17,6 @@
       "color": "#0b9aa6"
     }
   ],
-  "dial": {
-    "labels": [
-      "J",
-      "F",
-      "M",
-      "A",
-      "M",
-      "J",
-      "J",
-      "A",
-      "S",
-      "O",
-      "N",
-      "D"
-    ]
-  },
   "music": {
     "file": "audio/bed.mp3",
     "volume": 0.13
@@ -56,5 +40,6 @@
   ],
   "theme": {
     "preset": "light"
-  }
+  },
+  "set": "studio"
 }

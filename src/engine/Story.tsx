@@ -4,14 +4,16 @@ import { Captions } from "./Captions";
 import { loadVideo } from "./content";
 import { Finish, Sky } from "./Sky";
 import { Stage } from "./Stage";
+import { Studio } from "./Studio";
 import { useTheme } from "./theme";
 import type { Ctx } from "./types";
-import { BH, BW } from "./ui";
+import { BH, BW, Chip } from "./ui";
 
 export type StoryProps = { project: string; video: string };
 
 /**
- * One scripted video: backdrop, graphics panel, presenters, captions and sound.
+ * One scripted video: the set (a news studio, or an open stage), the graphics,
+ * the presenters, captions and sound.
  * Everything comes from the project's files in content/; the layout follows
  * the frame it is given (wide or tall).
  */
@@ -27,14 +29,30 @@ export const Story: React.FC<StoryProps> = ({ project, video }) => {
   const boardScale = Math.min(1, (width - 100) / BW);
   return (
     <AbsoluteFill style={{ background: palette.fade }}>
-      <Sky ctx={ctx} />
-      <div style={{ position: "absolute", left: (width - BW) / 2, top: tall ? 170 : 56, width: BW, height: BH, scale: boardScale, transformOrigin: "50% 0%" }}>
-        <Board ctx={ctx} />
-      </div>
-      <Stage ctx={ctx} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? 1040 : height - 134 }}>
-        <Captions ctx={ctx} />
-      </div>
+      {ctx.project.set === "studio" ? (
+        <>
+          <Studio ctx={ctx} />
+          <div style={{ position: "absolute", left: tall ? 44 : 52, top: tall ? 150 : 40 }}>
+            <Chip solid dot size={tall ? 26 : 24}>
+              {ctx.project.title.toUpperCase()}
+            </Chip>
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: tall ? height - 330 : height - 124 }}>
+            <Captions ctx={ctx} />
+          </div>
+        </>
+      ) : (
+        <>
+          <Sky ctx={ctx} />
+          <div style={{ position: "absolute", left: (width - BW) / 2, top: tall ? 170 : 56, width: BW, height: BH, scale: boardScale, transformOrigin: "50% 0%" }}>
+            <Board ctx={ctx} />
+          </div>
+          <Stage ctx={ctx} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: tall ? 1040 : height - 134 }}>
+            <Captions ctx={ctx} />
+          </div>
+        </>
+      )}
       <Finish total={total} />
 
       {music ? <Audio name="Music" src={staticFile(music.file)} volume={level} loop /> : null}
